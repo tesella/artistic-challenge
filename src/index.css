@@ -1,0 +1,72 @@
+:root {
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --ink: #23211d;
+  --muted: #767065;
+  --line: #e6e1d6;
+
+  /* Soft washes painted behind the page. */
+  --wash-a: rgba(163, 201, 214, 0.32);
+  --wash-b: rgba(207, 190, 226, 0.28);
+  --wash-c: rgba(226, 205, 176, 0.3);
+
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+  color-scheme: light dark;
+}
+
+/* Dark palette, declared once and applied in two places: as the default when
+   the OS asks for dark and the visitor hasn't chosen, and whenever the visitor
+   has explicitly chosen dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #16150f;
+    --surface: #1e1d17;
+    --ink: #f1eee5;
+    --muted: #9a9488;
+    --line: #33312a;
+
+    --wash-a: rgba(83, 122, 138, 0.28);
+    --wash-b: rgba(114, 96, 137, 0.26);
+    --wash-c: rgba(126, 106, 78, 0.24);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #16150f;
+  --surface: #1e1d17;
+  --ink: #f1eee5;
+  --muted: #9a9488;
+  --line: #33312a;
+
+  --wash-a: rgba(83, 122, 138, 0.28);
+  --wash-b: rgba(114, 96, 137, 0.26);
+  --wash-c: rgba(126, 106, 78, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 40rem at 12% -8%, var(--wash-a), transparent 60%),
+    radial-gradient(50rem 38rem at 92% 4%, var(--wash-b), transparent 62%),
+    radial-gradient(46rem 34rem at 50% 108%, var(--wash-c), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

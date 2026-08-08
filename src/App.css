@@ -1,0 +1,296 @@
+/* Pastel families. Every tinted element reads --tint / --tint-line /
+   --tint-ink; only these blocks know the actual colors. */
+.f-sage      { --tint: #e4efe3; --tint-line: #c6ddc4; --tint-ink: #35604a; }
+.f-mint      { --tint: #ddefe9; --tint-line: #bcdcd3; --tint-ink: #2c6157; }
+.f-sky       { --tint: #e0eaf5; --tint-line: #c1d6ea; --tint-ink: #325a79; }
+.f-periwinkle{ --tint: #e4e6f7; --tint-line: #c8cbea; --tint-ink: #4a4f8b; }
+.f-lilac     { --tint: #ece3f4; --tint-line: #d5c4e5; --tint-ink: #6b4d86; }
+.f-blush     { --tint: #f7e4e6; --tint-line: #e8c6ca; --tint-ink: #8c4e57; }
+.f-apricot   { --tint: #fae6d9; --tint-line: #eecab2; --tint-ink: #8f5a3d; }
+.f-sand      { --tint: #f4edda; --tint-line: #e2d5ae; --tint-ink: #7a6634; }
+
+/* Dark tints, applied both as the OS default and as an explicit choice —
+   mirrors the token structure in index.css. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .f-sage      { --tint: #23342a; --tint-line: #344c3c; --tint-ink: #a8d5b4; }
+  :root:not([data-theme='light']) .f-mint      { --tint: #1f3531; --tint-line: #2f4d47; --tint-ink: #9fd6ca; }
+  :root:not([data-theme='light']) .f-sky       { --tint: #1f2f3c; --tint-line: #314658; --tint-ink: #a6cae6; }
+  :root:not([data-theme='light']) .f-periwinkle{ --tint: #262838; --tint-line: #3a3d55; --tint-ink: #b6b9e8; }
+  :root:not([data-theme='light']) .f-lilac     { --tint: #2e2637; --tint-line: #453a52; --tint-ink: #cfb6e2; }
+  :root:not([data-theme='light']) .f-blush     { --tint: #372630; --tint-line: #513a45; --tint-ink: #e7b3bb; }
+  :root:not([data-theme='light']) .f-apricot   { --tint: #37291f; --tint-line: #533c2c; --tint-ink: #e6bb98; }
+  :root:not([data-theme='light']) .f-sand      { --tint: #332e1f; --tint-line: #4c452e; --tint-ink: #ddcb92; }
+}
+
+:root[data-theme='dark'] .f-sage      { --tint: #23342a; --tint-line: #344c3c; --tint-ink: #a8d5b4; }
+:root[data-theme='dark'] .f-mint      { --tint: #1f3531; --tint-line: #2f4d47; --tint-ink: #9fd6ca; }
+:root[data-theme='dark'] .f-sky       { --tint: #1f2f3c; --tint-line: #314658; --tint-ink: #a6cae6; }
+:root[data-theme='dark'] .f-periwinkle{ --tint: #262838; --tint-line: #3a3d55; --tint-ink: #b6b9e8; }
+:root[data-theme='dark'] .f-lilac     { --tint: #2e2637; --tint-line: #453a52; --tint-ink: #cfb6e2; }
+:root[data-theme='dark'] .f-blush     { --tint: #372630; --tint-line: #513a45; --tint-ink: #e7b3bb; }
+:root[data-theme='dark'] .f-apricot   { --tint: #37291f; --tint-line: #533c2c; --tint-ink: #e6bb98; }
+:root[data-theme='dark'] .f-sand      { --tint: #332e1f; --tint-line: #4c452e; --tint-ink: #ddcb92; }
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 6rem;
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.date {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--muted);
+}
+
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+.streak {
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  margin: 0 0 2.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.chip:hover {
+  border-color: var(--tint-line);
+  background: var(--tint);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip-on {
+  background: var(--tint);
+  border-color: var(--tint-line);
+  color: var(--tint-ink);
+  font-weight: 600;
+}
+
+.chip-emoji {
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.primary {
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ghost {
+  padding: 0.85rem 1rem;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card {
+  margin-top: 2.25rem;
+  padding: 1.75rem;
+  border: 1px solid var(--tint-line);
+  border-radius: 18px;
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.card-subject {
+  margin: 0.75rem 0 1.75rem;
+  font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--tint-line);
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timer-read {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pill {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--tint-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pill:hover {
+  background: var(--surface);
+}
+
+.pill-quiet {
+  border-color: transparent;
+  opacity: 0.7;
+}
+
+.pill-solid {
+  border-color: transparent;
+  background: var(--tint-ink);
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.pill-solid:hover {
+  background: var(--tint-ink);
+  opacity: 0.9;
+}
+
+.done-note {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 460px) {
+  .card-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .timer {
+    justify-content: space-between;
+  }
+}
